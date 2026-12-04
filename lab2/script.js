@@ -427,7 +427,6 @@ let touchPointer = null;
 let touchTarget = null;
 
 function clearTouch() {
-    item.draggable = sort.value === "manual";
     document.querySelectorAll(".touch-target").forEach(function (card) {
         card.classList.remove("touch-target");
     });
@@ -443,7 +442,6 @@ moveButton.addEventListener("pointerdown", function (event) {
     }
 
     event.preventDefault();
-    item.draggable = false;
     touchPointer = event.pointerId;
     touchTarget = null;
     moveButton.setPointerCapture(event.pointerId);

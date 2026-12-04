@@ -650,9 +650,3 @@ select:focus-visible {
         max-width: 100%;
     }
 }
-
-
-.task-move:not([hidden]) {
-    display: block;
-    cursor: ns-resize;
-}
