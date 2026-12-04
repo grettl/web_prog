@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игра 2048</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <h1>2048</h1>
+
+      <div class="score-box">
+        <span>Счёт</span>
+        <strong id="score">0</strong>
+      </div>
+    </header>
+
+    <p class="description">
+      Объединяй одинаковые плитки и собери 2048!
+    </p>
+
+    <div class="toolbar">
+      <button id="restart" type="button">Новая игра</button>
+      <button id="undo" type="button" disabled>Отменить ход</button>
+      <button id="show-leaders" type="button">Рекорды</button>
+      
+    </div>
+
+    <div id="board" class="board" aria-label="Игровое поле"></div>
+
+    <div id="controls" class="controls" aria-label="Управление">
+      <button type="button" data-direction="up" aria-label="Вверх">↑</button>
+      <button type="button" data-direction="left" aria-label="Влево">←</button>
+      <button type="button" data-direction="down" aria-label="Вниз">↓</button>
+      <button type="button" data-direction="right" aria-label="Вправо">→</button>
+    </div>
+
+    <p class="hint">
+      На компьютере используй стрелки на клавиатуре,
+      на телефоне — кнопки под полем.
+    </p>
+  </main>
+
+  <dialog id="leaders-dialog">
+    <div class="dialog-header">
+      <h2>Таблица рекордов</h2>
+      <button id="close-leaders" type="button" aria-label="Закрыть">×</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Имя</th>
+          <th>Очки</th>
+          <th>Дата</th>
+        </tr>
+      </thead>
+      <tbody id="leaders-list"></tbody>
+    </table>
+
+    <p id="empty-leaders">Пока нет сохранённых результатов.</p>
+  </dialog>
+
+  <dialog id="game-over-dialog">
+    <h2 id="game-over-message">Игра окончена!</h2>
+    <p>Твой счёт: <strong id="final-score">0</strong></p>
+
+    <form id="record-form">
+      <label for="player-name">Имя для таблицы рекордов</label>
+      <input
+        id="player-name"
+        type="text"
+        maxlength="20"
+        placeholder="Введи имя"
+        required
+      >
+      <button type="submit">Сохранить результат</button>
+    </form>
+
+    <button id="play-again" type="button">Начать заново</button>
+  </dialog>
+</body>
+<button id="show-help" type="button">Как играть</button>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="dialog-header">
+    <h2 id="help-title">Как играть</h2>
+    <button id="close-help" type="button" aria-label="Закрыть">×</button>
+  </div>
+
+  <div class="help-content">
+    <p>
+      Двигай плитки стрелками на клавиатуре.
+      На телефоне проводи пальцем по полю или нажимай кнопки под ним.
+    </p>
+
+    <div class="help-example">
+      <span>2</span>
+      <b>+</b>
+      <span>2</span>
+      <b>→</b>
+      <span>4</span>
+    </div>
+
+    <p>
+      Все плитки двигаются одновременно. Одинаковые числа объединяются,
+      а значение полученной плитки добавляется к счёту.
+      За один ход возможны повторные слияния.
+    </p>
+
+    <p>
+      После успешного хода появляются 1–2 новые плитки.
+      Цель — собрать 2048. После этого можно продолжать!
+    </p>
+
+    <p>
+      Игра заканчивается, когда поле заполнено и соседние плитки
+      нельзя объединить. Тогда можно сохранить свой результат.
+    </p>
+
+    <p class="help-tip">
+      Совет: держи самую большую плитку в одном углу.
+    </p>
+  </div>
+</dialog>
+</html>
