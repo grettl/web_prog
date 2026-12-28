@@ -1,0 +1,43 @@
+.weather-main {
+    min-height: clamp(350px, 40vw, 494px);
+}
+.weather-main #weather-bg {
+    object-fit: cover;
+    object-position: 50% 36%;
+}
+.weather-main::after {
+    background: linear-gradient(90deg, rgba(10,9,20,.8), rgba(11,10,20,.59) 24%, rgba(12,11,22,.15) 51%, transparent 68%);
+}
+.weather-main .weather-info {
+    max-width: 57%;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 5px #090915ce, 0 2px 16px #0e0b1c88;
+}
+.weather-main #weather-bg[src$="night.png"] ~ .weather-effects {
+    mask-image: radial-gradient(ellipse 17% 35% at 73% 0%, #0007, transparent) !important;
+}
+
+@media (max-width: 760px) {
+    .weather-main #weather-bg {
+        object-position: 70% center;
+    }
+    .weather-main .weather-info {
+        max-width: 60%;
+    }
+}
+@media (max-width: 620px) {
+    .weather-main, .weather-main:has(.mz-edge) {
+        min-height: 416px;
+        padding-top: clamp(204px, 45vw, 226px);
+        align-items: flex-end;
+    }
+    .weather-main #weather-bg {
+        object-position: 79% center;
+    }
+    .weather-main::after {
+        background: linear-gradient(5deg, #0b0917f5, #0c0a18a3 44%, #110f2048 64%, transparent 85%);
+    }
+    .weather-main .weather-info {
+        max-width: 100%;
+    }
+}

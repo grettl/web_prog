@@ -1,0 +1,60 @@
+header.mz-header {
+    display: grid;
+    grid-template-columns: 29% minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: clamp(12px, 2vw, 32px);
+    padding: 10px 0 18px;
+}
+.mz-header .logo::before { content: none; }
+.mz-header .logo { min-width: 0; }
+.mz-header .header-buttons { flex-wrap: nowrap; }
+.mz-mark, .mz-arch {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    mix-blend-mode: screen;
+}
+.mz-art { filter: contrast(1.19) brightness(.98); }
+.mz-mark { transition: filter .4s; }
+.mz-mark:hover { filter: brightness(1.14); }
+.mz-swing { transform-origin: 1087px 190px; animation: mz-swing 5s ease-in-out infinite; }
+.mz-spark { animation: mz-spark 4.6s ease-in-out infinite; filter: drop-shadow(0 0 5px #dbc6ff); }
+.mz-halo { opacity: .14; filter: blur(7px); animation: mz-pulse 7s ease-in-out infinite; }
+@keyframes mz-swing {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+@keyframes mz-spark {
+    0%, 40%, 100% { opacity: .06; transform: scale(.55); }
+    60% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes mz-pulse {
+    0%, 100% { opacity: .05; }
+    50% { opacity: .42; }
+}
+.weather-main:has(.mz-edge) { border-color: #dac2f4a6; padding-top: clamp(45px, 4vw, 60px); }
+.mz-edge {
+    position: absolute;
+    pointer-events: none;
+    color: #e4d7f3;
+    width: clamp(54px, 7vw, 92px);
+    top: 0;
+    left: 0;
+    opacity: .85;
+    filter: drop-shadow(0 1px 2px #12101d);
+}
+.mz-edge.mz-right { left: auto; right: 0; transform: scaleX(-1); }
+@media (max-width: 940px) {
+    header.mz-header { grid-template-columns: minmax(0, 245px) max-content; }
+    .mz-header .mz-arch { display: none; }
+}
+@media (max-width: 680px) {
+    header.mz-header { grid-template-columns: 100%; gap: 12px; }
+    .mz-header .logo { width: min(230px, 80%); justify-self: center; }
+    .mz-header .header-buttons { width: 100%; flex-wrap: wrap; gap: 8px; }
+    .mz-header .header-buttons button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mz-header * { animation: none; transition: none; }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141519">
+    <title>Mizuki — Прогноз погоды</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="castle.css">
+    <script src="sun.js" defer></script>
+<script src="script.js" defer></script>
+<script src="weather-effects.js" defer></script>
+<script src="mizuki/header.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Mizuki <span lang="ja"></span></div>
+            <div class="header-buttons">
+                <button type="button" id="refresh-btn">Обновить</button>
+                <button type="button" id="add-city-btn"
+                        aria-haspopup="dialog" aria-controls="city-modal">
+                    + Добавить город
+                </button>
+            </div>
+        </header>
+
+        <nav class="cities" id="cities" aria-label="Выбор города"></nav>
+
+        <main>
+            <p id="loading" role="status" hidden>Загружаем прогноз…</p>
+            <p id="error" role="alert" hidden></p>
+
+            <div id="weather-content">
+                <section class="weather-main" aria-labelledby="city-name">
+                    <img id="weather-bg" src="images/fog.png" alt="" width="2172" height="724"
+                         style="display: block; width: 100%; height: auto;">
+                    <div class="weather-info">
+                        <h1 id="city-name">Текущее местоположение</h1>
+                        <p id="date"></p>
+                        <div id="temperature">—°</div>
+                        <p id="description"></p>
+                        <p id="feels-like">Ощущается как —°</p>
+                    </div>
+                </section>
+
+                <section class="weather-details" aria-label="Показатели погоды">
+                    <div class="detail-card">
+                        <p>Влажность</p>
+                        <strong id="humidity">— %</strong>
+                    </div>
+                    <div class="detail-card">
+                        <p>Скорость ветра</p>
+                        <strong id="wind">— м/с</strong>
+                    </div>
+                    <div class="detail-card">
+                        <p>Давление</p>
+                        <strong id="pressure">— мм рт. ст.</strong>
+                    </div>
+                    <div class="detail-card">
+                        <p>Вероятность осадков</p>
+                        <strong id="precipitation">— %</strong>
+                    </div>
+                </section>
+
+                <section class="forecast" aria-labelledby="hourly-title">
+                    <h2 id="hourly-title">Почасовой прогноз</h2>
+                    <div class="hourly-list" id="hourly-list"></div>
+                </section>
+
+                <section class="forecast" aria-labelledby="daily-title">
+                    <h2 id="daily-title">Прогноз на 7 дней</h2>
+                    <div class="daily-list" id="daily-list"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <small>Данные о погоде от <a href="https://open-meteo.com/">Open-Meteo</a></small>
+        </footer>
+    </div>
+
+    <dialog id="city-modal" aria-labelledby="modal-title">
+        <button type="button" id="close-modal" aria-label="Закрыть">×</button>
+        <h2 id="modal-title">Добавить город</h2>
+        <p id="geo-message" hidden>Не удалось определить местоположение. Выбери город вручную.</p>
+        <form id="city-form" novalidate>
+            <label for="city-input">Название города</label>
+            <input type="text" id="city-input" name="city" placeholder="Например, Санкт-Петербург"
+                   autocomplete="off" aria-describedby="city-error" required autofocus>
+            <ul id="suggestions" hidden></ul>
+            <p id="city-error" role="alert"></p>
+            <button type="submit">Добавить</button>
+        </form>
+    </dialog>
+</body>
+</html>

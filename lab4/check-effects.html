@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizuki — Проверка анимаций</title>
+<link rel="stylesheet" href="style.css">
+<script src="weather-effects.js" defer></script>
+<style>
+body{background:#100e17;--panel:#211d30;--pink:#c4abf5}
+main.container{padding:5vh 0}nav{margin:20px 0;display:flex;flex-wrap:wrap;gap:8px}
+button[aria-pressed=true]{background:#50347d;border-color:#c4abf5}
+#weather-bg{height:100%}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>Mizuki</h1>
+<p>Проверка анимаций</p>
+<nav aria-label="Выбери погоду">
+<button data-image="rain">Морось</button>
+<button data-image="rain" aria-pressed="true">Дождь</button>
+<button data-image="rain">Ливень</button>
+<button data-image="snow">Снег</button>
+<button data-image="sunny">Ясно</button>
+<button data-image="night">Дождь ночью</button><button data-image="night">Снег ночью</button><button data-image="night">Пасмурно ночью</button><button data-image="cloudy">Пасмурно</button>
+</nav>
+<section class="weather-main">
+<img id="weather-bg" src="images/rain.png" alt="">
+<div class="weather-info"><h2 id="description">Дождь</h2></div>
+</section>
+<p id="motion"></p>
+</main>
+<script>
+for(const button of document.querySelectorAll("button")) {
+    button.onclick = () => {
+        document.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-pressed", "true");
+        document.getElementById("description").textContent = button.textContent.replace(" ночью", "");
+        document.getElementById("weather-bg").src = "images/" + button.dataset.image + ".png";
+    };
+}
+const setting = matchMedia("(prefers-reduced-motion: reduce)");
+function note() {
+    document.getElementById("motion").textContent = setting.matches ? "Анимации отключены в настройках устройства." : "";
+}
+setting.addEventListener("change", note);
+note();
+</script>
+</body>
+</html>
