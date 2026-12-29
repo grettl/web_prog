@@ -31,6 +31,25 @@
             art + star(132,120,.95,0) + star(157,99,.48,-2) +
             star(156,152,.56,-1) + star(427,72,.72,-3) + star(584,72,.72,-.8));
 
+            if (window.matchMedia("(max-width: 680px)").matches) {
+    mark.insertAdjacentHTML("afterbegin", `
+        <defs>
+            <filter id="clean-logo" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="
+                    1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    1 2 0 0 -0.5
+                "/>
+            </filter>
+        </defs>
+    `);
+
+    mark.style.filter = "url(#clean-logo)";
+    mark.style.mixBlendMode = "normal";
+    mark.querySelector(".mz-art").style.setProperty("filter", "none", "important");
+}
+
         const arch = panel("685 0 804 240", "mz-arch", `
             <defs>
                 <clipPath id="mz-top"><path d="M685 0h804v190H685z"/></clipPath>
